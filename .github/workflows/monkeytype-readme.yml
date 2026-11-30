@@ -25,3 +25,18 @@ jobs:
                   themes: peach_blossom
                   target-branch: monkeytype-readme
                   github-token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Debug generated SVG
+              run: |
+                echo "Checking generated files..."
+            
+                find . -name "*.svg" -type f
+            
+                echo "Checking SVG content..."
+            
+                for file in *.svg; do
+                  echo "FILE: $file"
+                  wc -c "$file"
+                  cat "$file"
+                  echo ""
+                done
