@@ -102,5 +102,5 @@ I’ve been chasing speed, flow, and precision — one test at a time.
 > “Typing isn’t just about speed — it’s about rhythm, flow, and determination.”  
 
 <div align="center">
-  <img src="https://raw.githubusercontent.com/NSANTRA/NSANTRA/monkeytype-readme/monkeytype-readme-lb-pb.svg" width="300" />
+  <img src="https://raw.githubusercontent.com/NSANTRA/NSANTRA/monkeytype-readme/GhostofTwilight-monkeytype-readme-lb-pb.svg" width="300" />
 </div>
