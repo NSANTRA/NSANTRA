@@ -71,6 +71,6 @@ jobs:
               uses: monkeytype-hub/monkeytype-readme@v1.0.0
               with:
                   username: GhostofTwilight
-                  themes: peach blossom
+                  themes: peach_blossom
                   target-branch: monkeytype-readme
                   github-token: ${{ secrets.GITHUB_TOKEN }}
