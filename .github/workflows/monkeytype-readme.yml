@@ -1,45 +1,76 @@
+# name: MonkeyType Stats
+
+# on:
+#   schedule:
+#     - cron: "0 */3 * * *" # every 24 hours at midnight
+#   workflow_dispatch:
+
+# permissions:
+#   contents: write
+
+# jobs:
+#   download-svg:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v4
+
+#       - name: Set up Node.js
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: '22'
+
+#       - name: Download SVG
+#         run: |
+#           mkdir -p public
+
+#           curl -fSL --retry 3 -o public/monkeytype-readme.svg \
+#             "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom"
+
+#           curl -fSL --retry 3 -o public/monkeytype-readme-lb.svg \
+#             "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?lb=true"
+
+#           curl -fSL --retry 3 -o public/monkeytype-readme-pb.svg \
+#             "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?pb=true"
+
+#           curl -fSL --retry 3 -o public/monkeytype-readme-lb-pb.svg \
+#             "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?lbpb=true"
+
+#       - name: push monkeytype-readme.svg to the monkeytype-readme branch
+#         uses: crazy-max/ghaction-github-pages@v2.5.0
+#         with:
+#           target_branch: monkeytype-readme
+#           build_dir: public
+#         env:
+#           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+
+
+
 name: MonkeyType Stats
 
 on:
-  schedule:
-    - cron: "0 */3 * * *" # every 24 hours at midnight
-  workflow_dispatch:
-
-permissions:
-  contents: write
+    schedule:
+        - cron: "0 */3 * * *" # every 6 hours
+    workflow_dispatch:
 
 jobs:
-  download-svg:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+    download-svg:
+        runs-on: ubuntu-latest
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
 
-      - name: Download SVG
-        run: |
-          mkdir -p public
+            - name: Set up Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "22"
 
-          curl -fSL --retry 3 -o public/monkeytype-readme.svg \
-            "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom"
-
-          curl -fSL --retry 3 -o public/monkeytype-readme-lb.svg \
-            "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?lb=true"
-
-          curl -fSL --retry 3 -o public/monkeytype-readme-pb.svg \
-            "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?pb=true"
-
-          curl -fSL --retry 3 -o public/monkeytype-readme-lb-pb.svg \
-            "https://monkeytype-readme.com/generate-svg/GhostofTwilight/peach_blossom?lbpb=true"
-
-      - name: push monkeytype-readme.svg to the monkeytype-readme branch
-        uses: crazy-max/ghaction-github-pages@v2.5.0
-        with:
-          target_branch: monkeytype-readme
-          build_dir: public
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - name: Generate Monkeytype Readme SVG
+              uses: monkeytype-hub/monkeytype-readme@v1.0.0
+              with:
+                  username: GhostofTwilight
+                  themes: peach blossom
+                  target-branch: monkeytype-readme
+                  github-token: ${{ secrets.GITHUB_TOKEN }}
